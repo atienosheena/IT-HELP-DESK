@@ -1,3 +1,31 @@
+
+## Application Screenshots
+
+### Login Page
+![IT Help Desk Login](screenshots/login.png)
+
+### Registration Page
+![IT Help Desk Registration](screenshots/registration.png)
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/employee-dashboard.png)
+
+### Technician Dashboard
+![Technician Dashboard](screenshots/technician-dashboard.png)
+
+### Administrator Dashboard
+![Administrator Dashboard](screenshots/admin-dashboard.png)
+
+### Available Support Tickets
+![Available Tickets](screenshots/available-tickets.png)
+
+### Assigned Tasks
+![Assigned Tasks](screenshots/assigned-tasks.png)
+
+### Notification Centre
+![Notifications](screenshots/notifications.png)
+
+
 # IT Help Desk Management System
 
 A web-based IT Help Desk Management System developed using **Python and Django** to streamline IT support operations, manage technical issues, and improve communication between employees, IT technicians, and administrators.
