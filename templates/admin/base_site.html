@@ -1,0 +1,157 @@
+
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ title }} | IT Help Desk Administration
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+
+    <style>
+        /* IT HELP DESK CORPORATE COLOURS */
+
+        :root {
+            color-scheme: light;
+
+            --primary: #17365D !important;
+            --secondary: #2878B5 !important;
+            --accent: #2878B5 !important;
+            --header-bg: #17365D !important;
+            --header-color: #FFFFFF !important;
+            --body-bg: #F4F7FB !important;
+            --body-fg: #263445 !important;
+        }
+
+        html,
+        body {
+            background: #F4F7FB !important;
+            color: #263445 !important;
+        }
+
+        /* NAVIGATION HEADER */
+
+        #header {
+            background: #17365D !important;
+            color: white !important;
+        }
+
+        #header *,
+        #header a {
+            color: white !important;
+        }
+
+        /* BREADCRUMBS */
+
+        div.breadcrumbs {
+            background: #EAF2FA !important;
+            color: #17365D !important;
+        }
+
+        div.breadcrumbs a {
+            color: #2878B5 !important;
+        }
+
+        /* DASHBOARD CONTENT */
+
+        #content {
+            background: #F4F7FB !important;
+        }
+
+        #content h1,
+        #content h2 {
+            color: #17365D !important;
+        }
+
+        /* MANAGEMENT SECTIONS */
+
+        .module,
+        .inline-group {
+            background: white !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 10px !important;
+        }
+
+        .module h2,
+        .module caption,
+        .inline-group h2 {
+            background: #17365D !important;
+            color: white !important;
+        }
+
+        /* BUTTONS */
+
+        .button,
+        input[type="submit"],
+        input[type="button"],
+        .submit-row input,
+        a.button {
+            background: #2878B5 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 7px !important;
+        }
+
+        .button:hover,
+        input[type="submit"]:hover {
+            background: #17365D !important;
+        }
+
+        /* FILTERS */
+
+        #changelist-filter {
+            background: white !important;
+        }
+
+        #changelist-filter h2 {
+            background: #17365D !important;
+            color: white !important;
+        }
+
+        /* TABLES */
+
+        #result_list thead th {
+            background: #EAF2FA !important;
+            color: #17365D !important;
+        }
+
+        #result_list tbody tr:hover {
+            background: #F4F7FB !important;
+        }
+
+        /* LINKS */
+
+        a:link,
+        a:visited {
+            color: #2878B5;
+        }
+
+        a:hover {
+            color: #17365D;
+        }
+
+    </style>
+{% endblock %}
+
+
+{% block branding %}
+
+<div id="site-name" class="helpdesk-admin-brand">
+
+    <a href="{% url 'admin:index' %}">
+
+        <span class="helpdesk-admin-mark">IT</span>
+
+        <span class="helpdesk-admin-brand-text">
+            <strong>IT Help Desk</strong>
+            <small>Administration Portal</small>
+        </span>
+
+    </a>
+
+</div>
+
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

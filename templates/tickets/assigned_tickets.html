@@ -1,0 +1,251 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assigned Tasks | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content assigned-tasks-page">
+
+    <!-- PAGE HEADER -->
+
+    <header class="tickets-page-header">
+
+        <div>
+            <span class="ticket-form-label">TECHNICIAN WORKSPACE</span>
+
+            <h1>My Assigned Tasks</h1>
+
+            <p>
+                Manage your accepted support requests and record
+                solutions when issues have been resolved.
+            </p>
+        </div>
+
+        <a href="{% url 'technician_dashboard' %}"
+           class="ticket-action-button">
+            ← Technician Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- TASK SUMMARY -->
+
+    <section class="ticket-summary">
+
+        <div class="ticket-summary-card">
+            <span>Total Assigned Tasks</span>
+            <strong>{{ tickets|length }}</strong>
+        </div>
+
+    </section>
+
+
+    <!-- ASSIGNED TASKS -->
+
+    <section class="recent-tickets assigned-tasks-section">
+
+        <div class="tickets-section-heading">
+
+            <div>
+                <h2>Your Assigned Support Requests</h2>
+
+                <p>
+                    Review ticket information, monitor progress
+                    and record resolution notes.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="assigned-task-list">
+
+            {% for ticket in tickets %}
+
+            <article class="assigned-task-card">
+
+                <!-- TASK HEADER -->
+
+                <div class="assigned-task-header">
+
+                    <div>
+                        <span class="ticket-reference">
+                            TICKET #{{ ticket.id }}
+                        </span>
+
+                        <h3>{{ ticket.title }}</h3>
+
+                        <p class="assigned-employee">
+                            Submitted by: {{ ticket.created_by.username }}
+                        </p>
+                    </div>
+
+                    <span class="status-badge status-{{ ticket.status }}">
+                        {{ ticket.get_status_display }}
+                    </span>
+
+                </div>
+
+
+                <!-- TASK INFORMATION -->
+
+                <div class="assigned-task-information">
+
+                    <div>
+                        <span>Category</span>
+                        <strong>{{ ticket.get_category_display }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Priority</span>
+
+                        <strong>
+                            <span class="priority-badge priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Date Submitted</span>
+                        <strong>{{ ticket.created_at|date:"d M Y" }}</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- TASK ACTIONS -->
+
+                <div class="assigned-task-actions">
+
+                    <a href="{% url 'ticket_detail' ticket.id %}"
+                       class="view-ticket-link">
+                        View Ticket Details →
+                    </a>
+
+                </div>
+
+
+                <!-- RESOLUTION FORM -->
+
+                {% if ticket.status == 'in_progress' %}
+
+                    <div class="task-resolution-area">
+
+                        <div class="resolution-instruction">
+                            <h4>Complete This Support Request</h4>
+
+                            <p>
+                                Describe the steps you took to resolve
+                                the issue before marking it as completed.
+                            </p>
+                        </div>
+
+                        <form method="POST"
+                              action="{% url 'resolve_ticket' ticket.id %}">
+
+                            {% csrf_token %}
+
+                            <label for="resolution-{{ ticket.id }}">
+                                Resolution Notes
+                            </label>
+
+                            <textarea
+                                id="resolution-{{ ticket.id }}"
+                                name="resolution_notes"
+                                placeholder="Explain how you fixed this issue..."
+                                rows="4"
+                                required
+                            ></textarea>
+
+                            <button type="submit"
+                                    class="resolve-ticket-button">
+                                Mark as Resolved
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% elif ticket.status == 'resolved' %}
+
+                    <div class="task-completed-message">
+                        <strong>Support request resolved</strong>
+
+                        <p>
+                            You have successfully completed this support task.
+                        </p>
+                    </div>
+
+                {% else %}
+
+                    <div class="task-status-message">
+                        Current status: {{ ticket.get_status_display }}
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-tickets">
+
+                <h3>No Assigned Tasks Yet</h3>
+
+                <p>
+                    You haven't accepted any support tickets.
+                    Visit Available Tickets to review incoming requests
+                    and accept a task.
+                </p>
+
+                <a href="{% url 'available_tickets' %}"
+                   class="ticket-action-button">
+                    View Available Tickets
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="tickets-page-footer">
+
+        <a href="{% url 'technician_dashboard' %}">
+            ← Back to Technician Dashboard
+        </a>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

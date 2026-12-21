@@ -1,0 +1,164 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Support Tickets | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content tickets-page">
+
+    <header class="tickets-page-header">
+
+        <div>
+            <span class="ticket-form-label">EMPLOYEE SUPPORT CENTRE</span>
+
+            <h1>My Support Tickets</h1>
+
+            <p>
+                Track your IT support requests and monitor their progress.
+            </p>
+        </div>
+
+        <a href="{% url 'submit_ticket' %}" class="ticket-action-button">
+            + Submit New Ticket
+        </a>
+
+    </header>
+
+    <section class="ticket-summary">
+
+        <div class="ticket-summary-card">
+            <span>Total Submitted</span>
+            <strong>{{ tickets|length }}</strong>
+        </div>
+
+    </section>
+
+    <section class="recent-tickets tickets-table-section">
+
+        <div class="tickets-section-heading">
+            <div>
+                <h2>Your Support Requests</h2>
+                <p>Review the status and details of your tickets.</p>
+            </div>
+        </div>
+
+        <table class="tickets-list-table">
+
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Ticket Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned Technician</th>
+                    <th>Date Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td class="ticket-reference">
+                        #{{ ticket.id }}
+                    </td>
+
+                    <td>
+                        <strong>{{ ticket.title }}</strong>
+                    </td>
+
+                    <td>
+                        {{ ticket.get_category_display }}
+                    </td>
+
+                    <td>
+                        <span class="priority-badge priority-{{ ticket.priority }}">
+                            {{ ticket.get_priority_display }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge status-{{ ticket.status }}">
+                            {{ ticket.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if ticket.assigned_to %}
+                            {{ ticket.assigned_to.username }}
+                        {% else %}
+                            <span class="unassigned-label">
+                                Awaiting assignment
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ ticket.created_at|date:"d M Y" }}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'ticket_detail' ticket.id %}"
+                           class="view-ticket-link">
+                            View Details →
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">
+
+                        <div class="empty-tickets">
+
+                            <h3>No support tickets yet</h3>
+
+                            <p>
+                                You haven't submitted any IT support requests.
+                                When you need assistance, submit your first ticket.
+                            </p>
+
+                            <a href="{% url 'submit_ticket' %}"
+                               class="ticket-action-button">
+                                Submit Your First Ticket
+                            </a>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <footer class="tickets-page-footer">
+        <a href="{% url 'dashboard' %}">
+            ← Back to Employee Dashboard
+        </a>
+    </footer>
+
+</main>
+
+</body>
+</html>

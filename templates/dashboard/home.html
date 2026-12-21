@@ -1,0 +1,370 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">IT</div>
+            <h2>IT Help Desk</h2>
+        </div>
+
+        <p class="sidebar-section-label">EMPLOYEE WORKSPACE</p>
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="sidebar-profile">
+
+            <div class="sidebar-profile-photo">
+
+                {% if request.user.userprofile.profile_photo %}
+
+                    <img
+                        src="{{ request.user.userprofile.profile_photo.url }}"
+                        alt="Profile Photo"
+                    >
+
+                {% else %}
+
+                    {{ request.user.username|first|upper }}
+
+                {% endif %}
+
+            </div>
+
+            <div class="sidebar-profile-info">
+                <strong>{{ request.user.username }}</strong>
+                <small>Employee</small>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+            <a href="{% url 'dashboard' %}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'my_tickets' %}">
+                <span>▤</span> My Tickets
+            </a>
+
+            <a href="{% url 'submit_ticket' %}">
+                <span>＋</span> Submit Ticket
+            </a>
+
+            <a href="{% url 'notification_list' %}">
+                <span>♧</span>
+                Notifications
+
+                {% if unread_notifications_count > 0 %}
+                    <span class="notification-count-badge">
+                        {{ unread_notifications_count }}
+                    </span>
+                {% endif %}
+            </a>
+
+            <a href="{% url 'profile' %}">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="logout-link">
+                <span>↪</span> Logout
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+            <p>IT Help Desk</p>
+            <small>Employee Workspace</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content employee-dashboard">
+
+
+        <!-- WELCOME SECTION -->
+
+        <header class="employee-welcome">
+
+            <div>
+
+                <span class="dashboard-overline">
+                    EMPLOYEE WORKSPACE
+                </span>
+
+                <h1>
+                    Welcome back, {{ request.user.username }}!
+                </h1>
+
+                <p>
+                    Manage your IT support requests, track progress
+                    and stay updated on your support activities.
+                </p>
+
+            </div>
+
+            <a href="{% url 'submit_ticket' %}"
+               class="ticket-action-button">
+                + Submit a Support Ticket
+            </a>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="employee-stats-grid">
+
+            <div class="employee-stat-card">
+
+                <div class="stat-icon stat-blue">▤</div>
+
+                <div>
+                    <span>Total Tickets</span>
+                    <h2>{{ total_tickets }}</h2>
+                    <small>All submitted requests</small>
+                </div>
+
+            </div>
+
+
+            <div class="employee-stat-card">
+
+                <div class="stat-icon stat-orange">◷</div>
+
+                <div>
+                    <span>Open Tickets</span>
+                    <h2>{{ open_tickets }}</h2>
+                    <small>Awaiting assignment</small>
+                </div>
+
+            </div>
+
+
+            <div class="employee-stat-card">
+
+                <div class="stat-icon stat-purple">⚙</div>
+
+                <div>
+                    <span>In Progress</span>
+                    <h2>{{ in_progress }}</h2>
+                    <small>Currently being handled</small>
+                </div>
+
+            </div>
+
+
+            <div class="employee-stat-card">
+
+                <div class="stat-icon stat-green">✓</div>
+
+                <div>
+                    <span>Resolved Tickets</span>
+                    <h2>{{ resolved_tickets }}</h2>
+                    <small>Successfully completed</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="employee-quick-actions">
+
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Access your support services easily.</p>
+            </div>
+
+            <div class="quick-action-links">
+
+                <a href="{% url 'submit_ticket' %}">
+                    <span>＋</span>
+                    Submit a New Ticket
+                </a>
+
+                <a href="{% url 'my_tickets' %}">
+                    <span>▤</span>
+                    Track My Tickets
+                </a>
+
+                <a href="{% url 'notification_list' %}">
+                    <span>♧</span>
+                    View Notifications
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    <span>♙</span>
+                    Manage My Profile
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TICKETS -->
+
+        <section class="recent-tickets employee-recent-tickets">
+
+            <div class="employee-section-heading">
+
+                <div>
+                    <h2>Recent Support Tickets</h2>
+
+                    <p>
+                        Monitor the latest requests you have submitted.
+                    </p>
+                </div>
+
+                <a href="{% url 'my_tickets' %}">
+                    View All Tickets →
+                </a>
+
+            </div>
+
+
+            <!-- TABLE SCROLL CONTAINER -->
+
+            <div class="employee-table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Reference</th>
+                            <th>Ticket Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for ticket in recent_tickets %}
+
+                        <tr>
+
+                            <td class="ticket-reference">
+                                #{{ ticket.id }}
+                            </td>
+
+                            <td>
+                                <strong>{{ ticket.title }}</strong>
+                            </td>
+
+                            <td>
+                                {{ ticket.get_category_display }}
+                            </td>
+
+                            <td>
+                                <span class="priority-badge priority-{{ ticket.priority }}">
+                                    {{ ticket.get_priority_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status-badge status-{{ ticket.status }}">
+                                    {{ ticket.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ ticket.created_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'ticket_detail' ticket.id %}"
+                                   class="view-ticket-link">
+                                    View Details →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="empty-tickets">
+
+                                    <h3>No Support Tickets Yet</h3>
+
+                                    <p>
+                                        You haven't submitted any IT support
+                                        requests. Submit your first ticket
+                                        whenever you need assistance.
+                                    </p>
+
+                                    <a href="{% url 'submit_ticket' %}"
+                                       class="ticket-action-button">
+                                        Submit Your First Ticket
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="employee-dashboard-footer">
+            IT Help Desk · Employee Workspace
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+</html>

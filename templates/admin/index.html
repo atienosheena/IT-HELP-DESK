@@ -1,0 +1,823 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Administrator Overview | IT Help Desk{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+
+/* =================================
+   CUSTOM ADMIN DASHBOARD
+================================= */
+
+#content {
+    padding: 0 !important;
+    background: #F4F7FB;
+}
+
+#content-main {
+    width: 100%;
+}
+
+#content h1 {
+    color: #17365D;
+}
+
+.it-admin-dashboard {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    min-height: calc(100vh - 100px);
+    background: #F4F7FB;
+    margin: -10px -15px 0;
+    color: #263445;
+    font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+
+.it-admin-sidebar {
+    background: #17365D;
+    color: #FFFFFF;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.it-admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 7px 25px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    margin-bottom: 28px;
+}
+
+.it-admin-logo-mark {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2878B5;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.it-admin-logo strong {
+    display: block;
+    color: white;
+    font-size: 15px;
+}
+
+.it-admin-logo small {
+    display: block;
+    color: #B9C9DC;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.it-admin-menu-label {
+    color: #AFC1D6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    padding: 0 10px;
+    margin: 12px 0 10px;
+}
+
+.it-admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.it-admin-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    color: #E7EEF8 !important;
+    border-radius: 7px;
+    font-size: 13px;
+    text-decoration: none !important;
+    transition: background .2s;
+}
+
+.it-admin-sidebar nav a:hover,
+.it-admin-sidebar nav a.active {
+    background: #2878B5;
+    color: #FFFFFF !important;
+}
+
+.it-admin-sidebar nav a span {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.it-admin-sidebar-footer {
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: auto;
+    padding: 20px 8px 0;
+}
+
+.it-admin-sidebar-footer strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 12px;
+}
+
+.it-admin-sidebar-footer small {
+    color: #AFC1D6;
+    font-size: 10px;
+}
+
+/* MAIN AREA */
+
+.it-admin-main {
+    min-width: 0;
+    padding: 30px;
+}
+
+.it-admin-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.it-admin-overline {
+    color: #2878B5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.it-admin-welcome h1 {
+    display: block !important;
+    color: #17365D !important;
+    font-size: 27px;
+    margin: 9px 0;
+}
+
+.it-admin-welcome p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.it-admin-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 10px 14px;
+}
+
+.it-admin-user-avatar {
+    background: #E5F1FF;
+    color: #17365D;
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.it-admin-user strong {
+    display: block;
+    color: #17365D;
+    font-size: 12px;
+}
+
+.it-admin-user small {
+    display: block;
+    color: #718096;
+    font-size: 10px;
+}
+
+/* STATISTICS */
+
+.it-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.it-admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #FFFFFF;
+    padding: 19px;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(23,54,93,.04);
+}
+
+.it-admin-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.it-admin-blue {
+    background: #E5F1FF;
+    color: #2878B5;
+}
+
+.it-admin-green {
+    background: #E2F4E9;
+    color: #16845B;
+}
+
+.it-admin-orange {
+    background: #FFF1DA;
+    color: #B7791F;
+}
+
+.it-admin-purple {
+    background: #EEE9FF;
+    color: #7053B5;
+}
+
+.it-admin-stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+}
+
+.it-admin-stat-card strong {
+    display: block;
+    color: #17365D;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+/* MANAGEMENT SHORTCUTS */
+
+.it-admin-section {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 23px;
+    margin-bottom: 23px;
+}
+
+.it-admin-section-heading {
+    margin-bottom: 20px;
+}
+
+.it-admin-section-heading h2 {
+    color: #17365D;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.it-admin-section-heading p {
+    color: #718096;
+    font-size: 12px;
+    margin: 0;
+}
+
+.it-admin-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.it-admin-shortcut {
+    display: block;
+    padding: 17px;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    text-decoration: none !important;
+    background: #FFFFFF;
+    transition: background .2s, border-color .2s;
+}
+
+.it-admin-shortcut:hover {
+    background: #F5F9FE;
+    border-color: #B9D0E7;
+}
+
+.it-admin-shortcut strong {
+    display: block;
+    color: #17365D;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.it-admin-shortcut small {
+    color: #718096;
+    font-size: 11px;
+}
+
+/* PENDING APPROVAL */
+
+.it-admin-approval {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #FFF8E9;
+    border: 1px solid #F2DEAE;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 23px;
+}
+
+.it-admin-approval strong {
+    display: block;
+    color: #805A13;
+    font-size: 14px;
+}
+
+.it-admin-approval p {
+    color: #8B713F;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.it-admin-approval a {
+    background: #2878B5;
+    color: white !important;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+/* RECENT TICKETS */
+
+.it-admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.it-admin-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.it-admin-table th {
+    background: #F3F6FA;
+    color: #17365D;
+    padding: 13px 12px;
+    text-align: left;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.it-admin-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #39485B;
+    font-size: 12px;
+}
+
+.it-admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.it-admin-table tbody tr:hover {
+    background: #F8FAFD;
+}
+
+.it-admin-table a {
+    color: #2878B5 !important;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.it-admin-table a:hover {
+    text-decoration: underline !important;
+}
+
+/* STATUS LABELS */
+
+.it-admin-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.it-admin-status-open {
+    background: #FFF4D6;
+    color: #946200;
+}
+
+.it-admin-status-in_progress {
+    background: #E5F1FF;
+    color: #185A9D;
+}
+
+.it-admin-status-resolved {
+    background: #DCF5E8;
+    color: #167044;
+}
+
+.it-admin-priority {
+    font-weight: 700;
+    color: #17365D;
+}
+
+/* FOOTER */
+
+.it-admin-footer {
+    text-align: center;
+    color: #8995A5;
+    font-size: 11px;
+    padding: 18px 0 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .it-admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .it-admin-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .it-admin-sidebar {
+        padding: 18px;
+    }
+
+    .it-admin-sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .it-admin-sidebar-footer {
+        margin-top: 20px;
+    }
+
+    .it-admin-main {
+        padding: 20px;
+    }
+
+    .it-admin-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .it-admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .it-admin-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .it-admin-main {
+        padding: 15px;
+    }
+
+    .it-admin-welcome h1 {
+        font-size: 23px;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="it-admin-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="it-admin-sidebar">
+
+        <div class="it-admin-logo">
+            <span class="it-admin-logo-mark">IT</span>
+            <div>
+                <strong>IT Help Desk</strong>
+                <small>Administration Workspace</small>
+            </div>
+        </div>
+
+        <span class="it-admin-menu-label">MAIN MENU</span>
+
+        <nav>
+            <a href="{% url 'admin:index' %}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'admin:accounts_userprofile_changelist' %}">
+                <span>♙</span> User Management
+            </a>
+
+            <a href="{% url 'admin:accounts_userprofile_changelist' %}?role__exact=technician&amp;is_approved__exact=0">
+                <span>✓</span> Technician Approvals
+            </a>
+
+            <a href="{% url 'admin:tickets_ticket_changelist' %}">
+                <span>▤</span> Ticket Management
+            </a>
+
+            <a href="{% url 'admin:notifications_notification_changelist' %}">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="{% url 'admin:tickets_ticketfeedback_changelist' %}">
+                <span>☆</span> Employee Feedback
+            </a>
+        </nav>
+
+        <div class="it-admin-sidebar-footer">
+            <strong>Administrator Account</strong>
+            <small>{{ request.user.username }}</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="it-admin-main">
+
+        <header class="it-admin-welcome">
+
+            <div>
+                <span class="it-admin-overline">ADMINISTRATOR WORKSPACE</span>
+
+                <h1>Administrator Overview</h1>
+
+                <p>
+                    Monitor users, support tickets, technician approvals
+                    and activity across your IT Help Desk.
+                </p>
+            </div>
+
+            <div class="it-admin-user">
+                <div class="it-admin-user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="it-admin-stats">
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-blue">♙</div>
+                <div>
+                    <span>Total Registered Users</span>
+                    <strong>{{ admin_total_users }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-purple">IT</div>
+                <div>
+                    <span>Total Technicians</span>
+                    <strong>{{ admin_total_technicians }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-orange">!</div>
+                <div>
+                    <span>Pending Approvals</span>
+                    <strong>{{ admin_pending_technicians }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-blue">▤</div>
+                <div>
+                    <span>Total Tickets</span>
+                    <strong>{{ admin_total_tickets }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-orange">◷</div>
+                <div>
+                    <span>Open Tickets</span>
+                    <strong>{{ admin_open_tickets }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-purple">⚙</div>
+                <div>
+                    <span>In Progress</span>
+                    <strong>{{ admin_in_progress }}</strong>
+                </div>
+            </div>
+
+            <div class="it-admin-stat-card">
+                <div class="it-admin-stat-icon it-admin-green">✓</div>
+                <div>
+                    <span>Resolved Tickets</span>
+                    <strong>{{ admin_resolved_tickets }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PENDING APPROVALS -->
+
+        {% if admin_pending_technicians > 0 %}
+
+        <section class="it-admin-approval">
+
+            <div>
+                <strong>Technician Approvals Required</strong>
+
+                <p>
+                    {{ admin_pending_technicians }}
+                    technician account(s) are awaiting administrator approval.
+                </p>
+            </div>
+
+            <a href="{% url 'admin:accounts_userprofile_changelist' %}?role__exact=technician&amp;is_approved__exact=0">
+                Review Applications →
+            </a>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- MANAGEMENT SHORTCUTS -->
+
+        <section class="it-admin-section">
+
+            <div class="it-admin-section-heading">
+                <h2>Management Centre</h2>
+
+                <p>
+                    Access the main administration and management sections.
+                </p>
+            </div>
+
+            <div class="it-admin-shortcuts">
+
+                <a class="it-admin-shortcut"
+                   href="{% url 'admin:accounts_userprofile_changelist' %}">
+                    <strong>User Management</strong>
+                    <small>View employee and technician accounts.</small>
+                </a>
+
+                <a class="it-admin-shortcut"
+                   href="{% url 'admin:accounts_userprofile_changelist' %}?role__exact=technician&amp;is_approved__exact=0">
+                    <strong>Technician Approvals</strong>
+                    <small>Review pending technician applications.</small>
+                </a>
+
+                <a class="it-admin-shortcut"
+                   href="{% url 'admin:tickets_ticket_changelist' %}">
+                    <strong>Ticket Management</strong>
+                    <small>Monitor and manage support requests.</small>
+                </a>
+
+                <a class="it-admin-shortcut"
+                   href="{% url 'admin:notifications_notification_changelist' %}">
+                    <strong>Notifications</strong>
+                    <small>Review system notification records.</small>
+                </a>
+
+                <a class="it-admin-shortcut"
+                   href="{% url 'admin:tickets_ticketfeedback_changelist' %}">
+                    <strong>Employee Feedback</strong>
+                    <small>Review ratings and comments.</small>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TICKETS -->
+
+        <section class="it-admin-section">
+
+            <div class="it-admin-section-heading">
+                <h2>Recent Support Tickets</h2>
+
+                <p>
+                    The five most recently submitted support requests.
+                </p>
+            </div>
+
+            <div class="it-admin-table-wrapper">
+
+                <table class="it-admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Ticket</th>
+                            <th>Employee</th>
+                            <th>Technician</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for ticket in admin_recent_tickets %}
+
+                        <tr>
+                            <td>
+                                <a href="{% url 'admin:tickets_ticket_change' ticket.id %}">
+                                    #{{ ticket.id }}
+                                </a>
+                            </td>
+
+                            <td>{{ ticket.title }}</td>
+
+                            <td>{{ ticket.created_by.username }}</td>
+
+                            <td>
+                                {% if ticket.assigned_to %}
+                                    {{ ticket.assigned_to.username }}
+                                {% else %}
+                                    Not assigned
+                                {% endif %}
+                            </td>
+
+                            <td class="it-admin-priority">
+                                {{ ticket.get_priority_display }}
+                            </td>
+
+                            <td>
+                                <span class="it-admin-status it-admin-status-{{ ticket.status }}">
+                                    {{ ticket.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>{{ ticket.created_at|date:"d M Y" }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7">
+                                No support tickets have been submitted yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="it-admin-footer">
+            IT Help Desk · Administrator Workspace
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}

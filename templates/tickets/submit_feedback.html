@@ -1,0 +1,55 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate IT Support | IT Help Desk</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <h2>Rate Your IT Support Experience</h2>
+
+    <p>Ticket: {{ ticket.title }}</p>
+
+    <p>Your feedback helps us improve our IT support services.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="{{ form.rating.id_for_label }}">
+                How would you rate the technician?
+            </label>
+            {{ form.rating }}
+        </div>
+
+        <br>
+
+        <div>
+            <label for="{{ form.comment.id_for_label }}">
+                Your Feedback
+            </label>
+            {{ form.comment }}
+        </div>
+
+        <br>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'ticket_detail' ticket.id %}">
+        Back to Ticket Details
+    </a>
+
+</div>
+
+</body>
+</html>

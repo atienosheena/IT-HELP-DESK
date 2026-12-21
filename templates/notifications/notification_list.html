@@ -1,0 +1,154 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content notification-table-page">
+
+    <header class="notification-table-header">
+
+        <div>
+            <span class="ticket-form-label">ACTIVITY CENTRE</span>
+            <h1>My Notifications</h1>
+            <p>View and manage updates about your support requests.</p>
+        </div>
+
+        <div class="notification-count">
+            <strong>{{ unread_count }}</strong>
+            <span>Unread Notifications</span>
+        </div>
+
+    </header>
+
+
+    <section class="notification-table-container">
+
+        <div class="notification-table-heading">
+            <h2>Notification History</h2>
+            <p>All your recent system notifications.</p>
+        </div>
+
+        <div class="notification-table-wrapper">
+
+            <table class="professional-notification-table">
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Notification Message</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for notification in notifications %}
+
+                    <tr>
+
+                        <td class="notification-reference">
+                            #{{ notification.ticket.id }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ notification.message }}
+                            </strong>
+                            <small class="notification-ticket-title">
+                                {{ notification.ticket.title }}
+                            </small>
+                        </td>
+
+                        <td>
+                            {{ notification.created_at|date:"d M Y, H:i" }}
+                        </td>
+
+                        <td>
+
+                            {% if notification.is_read %}
+
+                                <span class="table-status read-status">
+                                    Read
+                                </span>
+
+                            {% else %}
+
+                                <span class="table-status unread-status">
+                                    Unread
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            <a href="{% url 'open_notification' notification.id %}"
+                               class="table-view-link">
+                                View Ticket →
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="notification-empty-cell">
+                            You currently have no notifications.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="notification-table-footer">
+            Showing {{ notifications|length }} notification(s)
+        </div>
+
+    </section>
+
+
+    <footer class="notification-table-navigation">
+
+        {% if request.user.is_superuser or request.user.is_staff %}
+
+            <a href="/admin/">← Back to Administration</a>
+
+        {% elif request.user.userprofile.role == 'technician' %}
+
+            <a href="{% url 'technician_dashboard' %}">
+                ← Back to Technician Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'dashboard' %}">
+                ← Back to Employee Dashboard
+            </a>
+
+        {% endif %}
+
+    </footer>
+
+</main>
+
+</body>
+</html>

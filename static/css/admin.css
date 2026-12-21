@@ -1,0 +1,310 @@
+
+/* =================================
+   IT HELP DESK ADMINISTRATION
+================================= */
+
+/* =================================
+   IT HELP DESK ADMIN COLOUR THEME
+================================= */
+
+html[data-theme="light"],
+:root {
+    --primary: #17365D;
+    --secondary: #2878B5;
+    --accent: #2878B5;
+
+    --primary-fg: #FFFFFF;
+
+    --body-fg: #263445;
+    --body-bg: #F4F7FB;
+    --body-quiet-color: #718096;
+    --body-loud-color: #17365D;
+
+    --header-bg: #17365D;
+    --header-color: #FFFFFF;
+    --header-branding-color: #FFFFFF;
+    --header-link-color: #FFFFFF;
+
+    --breadcrumbs-bg: #EAF2FA;
+    --breadcrumbs-fg: #17365D;
+    --breadcrumbs-link-fg: #2878B5;
+
+    --link-fg: #2878B5;
+    --link-hover-color: #17365D;
+    --link-selected-fg: #17365D;
+
+    --hairline-color: #E2E8F0;
+    --border-color: #D7DFE9;
+}
+
+:root {
+    --admin-navy: #17365D;
+    --admin-blue: #2878B5;
+    --admin-background: #F4F7FB;
+    --admin-border: #E2E8F0;
+    --admin-text: #263445;
+}
+
+/* HEADER */
+
+#header {
+    background: var(--admin-navy);
+    color: #FFFFFF;
+    padding: 16px 25px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#branding {
+    display: flex;
+    align-items: center;
+}
+
+#site-name {
+    margin: 0;
+}
+
+.helpdesk-admin-brand a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+.helpdesk-admin-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: var(--admin-blue);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.helpdesk-admin-brand-text strong {
+    display: block;
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.helpdesk-admin-brand-text small {
+    display: block;
+    color: #C6D6E8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* USER NAVIGATION */
+
+#user-tools {
+    color: #D8E4F0;
+    font-size: 12px;
+}
+
+#header a:link,
+#header a:visited {
+    color: #FFFFFF;
+}
+
+#user-tools a:hover {
+    color: #9BC8EE;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    background: var(--admin-background);
+    color: var(--admin-text);
+}
+
+/* BREADCRUMBS */
+
+div.breadcrumbs {
+    background: #EAF2FA;
+    color: var(--admin-navy);
+    padding: 13px 25px;
+}
+
+div.breadcrumbs a {
+    color: var(--admin-blue);
+}
+
+/* CONTENT */
+
+#content {
+    padding: 25px;
+}
+
+#content h1 {
+    color: var(--admin-navy);
+    font-weight: 700;
+}
+
+/* ADMIN MODULES */
+
+.module,
+.inline-group {
+    border: 1px solid var(--admin-border);
+    border-radius: 9px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--admin-navy);
+    color: #FFFFFF;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+
+.module table {
+    background: #FFFFFF;
+}
+
+.module th,
+.module td {
+    padding: 12px 15px;
+}
+
+.module tr:hover {
+    background: #F5F9FE;
+}
+
+/* LINKS */
+
+a:link,
+a:visited {
+    color: var(--admin-blue);
+}
+
+a:hover {
+    color: var(--admin-navy);
+}
+
+/* BUTTONS */
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: var(--admin-blue);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover {
+    background: var(--admin-navy);
+}
+
+/* FILTERS */
+
+#changelist-filter {
+    background: #FFFFFF;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+}
+
+#changelist-filter h2 {
+    background: var(--admin-navy);
+    color: #FFFFFF;
+    padding: 12px;
+}
+
+/* FORM FIELDS */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    border: 1px solid #D7DFE9;
+    border-radius: 6px;
+    padding: 9px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--admin-blue);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    #header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    #user-tools {
+        margin-left: 0;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    #changelist {
+        overflow-x: auto;
+    }
+
+}
+
+/* FORCE CORPORATE ADMIN COLOURS */
+
+#header {
+    background: #17365D !important;
+}
+
+#header a,
+#header #site-name a {
+    color: #FFFFFF !important;
+}
+
+div.breadcrumbs {
+    background: #EAF2FA !important;
+    color: #17365D !important;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #17365D !important;
+    color: #FFFFFF !important;
+}
+
+.button,
+input[type="submit"],
+.submit-row input {
+    background: #2878B5 !important;
+    color: #FFFFFF !important;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover {
+    background: #17365D !important;
+}
+
+#changelist-filter h2 {
+    background: #17365D !important;
+}

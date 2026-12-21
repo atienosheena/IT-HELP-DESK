@@ -1,0 +1,301 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ticket #{{ ticket.id }} | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content ticket-detail-page">
+
+    <!-- PAGE HEADER -->
+
+    <header class="ticket-detail-header">
+
+        <div>
+            <span class="ticket-form-label">IT SUPPORT CENTRE</span>
+
+            <h1>Ticket Details</h1>
+
+            <p>Review the information and progress of this support request.</p>
+        </div>
+
+        <span class="ticket-reference-large">
+            Ticket #{{ ticket.id }}
+        </span>
+
+    </header>
+
+
+    <!-- TICKET OVERVIEW -->
+
+    <section class="ticket-overview-card">
+
+        <div class="ticket-overview-top">
+
+            <div>
+                <span class="ticket-overline">SUPPORT REQUEST</span>
+
+                <h2>{{ ticket.title }}</h2>
+
+                <p>
+                    Submitted on
+                    {{ ticket.created_at|date:"d M Y, H:i" }}
+                </p>
+            </div>
+
+            <span class="status-badge status-{{ ticket.status }}">
+                {{ ticket.get_status_display }}
+            </span>
+
+        </div>
+
+        <hr>
+
+        <div class="ticket-metadata-grid">
+
+            <div class="ticket-metadata">
+                <span>Ticket Reference</span>
+                <strong>#{{ ticket.id }}</strong>
+            </div>
+
+            <div class="ticket-metadata">
+                <span>Category</span>
+                <strong>{{ ticket.get_category_display }}</strong>
+            </div>
+
+            <div class="ticket-metadata">
+                <span>Priority</span>
+                <strong>
+                    <span class="priority-badge priority-{{ ticket.priority }}">
+                        {{ ticket.get_priority_display }}
+                    </span>
+                </strong>
+            </div>
+
+            <div class="ticket-metadata">
+                <span>Date Submitted</span>
+                <strong>{{ ticket.created_at|date:"d M Y" }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROBLEM DESCRIPTION -->
+
+    <section class="ticket-detail-card">
+
+        <div class="ticket-section-heading">
+            <h2>Problem Description</h2>
+            <p>Details provided when the support request was submitted.</p>
+        </div>
+
+        <div class="ticket-description">
+            {{ ticket.description|linebreaksbr }}
+        </div>
+
+    </section>
+
+
+    <!-- ASSIGNMENT INFORMATION -->
+
+    <section class="ticket-detail-card">
+
+        <div class="ticket-section-heading">
+            <h2>Assignment Information</h2>
+            <p>Information about the technician handling this request.</p>
+        </div>
+
+        <div class="technician-information">
+
+            <div class="technician-avatar">
+                <span>
+                    {% if ticket.assigned_to %}
+                        {{ ticket.assigned_to.username|first|upper }}
+                    {% else %}
+                        ?
+                    {% endif %}
+                </span>
+            </div>
+
+            <div>
+                <span class="metadata-label">Assigned Technician</span>
+
+                <strong>
+                    {% if ticket.assigned_to %}
+                        {{ ticket.assigned_to.username }}
+                    {% else %}
+                        Awaiting Assignment
+                    {% endif %}
+                </strong>
+
+                <p>
+                    {% if ticket.assigned_to %}
+                        This ticket has been assigned to an IT technician.
+                    {% else %}
+                        An approved technician has not accepted this ticket yet.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESOLUTION INFORMATION -->
+
+    {% if ticket.status == 'resolved' or ticket.status == 'closed' %}
+
+    <section class="ticket-detail-card resolution-card">
+
+        <div class="ticket-section-heading">
+            <span class="resolution-label">COMPLETED SUPPORT</span>
+            <h2>Resolution Information</h2>
+            <p>Details recorded by the technician who handled this issue.</p>
+        </div>
+
+        <div class="resolution-notes">
+
+            <h3>Resolution Notes</h3>
+
+            <p>
+                {% if ticket.resolution_notes %}
+                    {{ ticket.resolution_notes|linebreaksbr }}
+                {% else %}
+                    No resolution notes have been provided.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="resolution-metadata">
+
+            <div>
+                <span>Resolved By</span>
+
+                <strong>
+                    {% if ticket.resolved_by %}
+                        {{ ticket.resolved_by.username }}
+                    {% else %}
+                        Not recorded
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div>
+                <span>Date Resolved</span>
+
+                <strong>
+                    {% if ticket.resolved_at %}
+                        {{ ticket.resolved_at|date:"d M Y, H:i" }}
+                    {% else %}
+                        Not recorded
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- EMPLOYEE FEEDBACK -->
+
+    {% if request.user == ticket.created_by and ticket.status == 'resolved' %}
+
+    <section class="ticket-detail-card feedback-card">
+
+        <div class="ticket-section-heading">
+            <h2>Employee Feedback</h2>
+            <p>Share your experience with the IT support service.</p>
+        </div>
+
+        {% if ticket.feedback %}
+
+            <div class="submitted-feedback">
+
+                <span class="feedback-success">FEEDBACK SUBMITTED</span>
+
+                <h3>Your Rating</h3>
+
+                <div class="feedback-rating">
+                    {{ ticket.feedback.get_rating_display }}
+                </div>
+
+                <h3>Your Comment</h3>
+
+                <p>
+                    {{ ticket.feedback.comment|default:"No comment provided." }}
+                </p>
+
+                <p class="feedback-thank-you">
+                    Thank you for helping us improve our IT support services!
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="feedback-invitation">
+
+                <p>
+                    Your ticket has been resolved. Please take a moment
+                    to rate the support you received.
+                </p>
+
+                <a href="{% url 'submit_feedback' ticket.id %}"
+                   class="ticket-action-button">
+                    Rate Your Experience
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- BACK NAVIGATION -->
+
+    <footer class="ticket-detail-footer">
+
+        {% if request.user.is_superuser or request.user.is_staff %}
+
+            <a href="/admin/">← Back to Administration</a>
+
+        {% elif request.user.userprofile.role == 'technician' %}
+
+            <a href="{% url 'technician_dashboard' %}">
+                ← Back to Technician Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_tickets' %}">
+                ← Back to My Tickets
+            </a>
+
+        {% endif %}
+
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content profile-page">
+
+    <!-- PAGE HEADER -->
+
+    <header class="profile-page-header">
+
+        <div>
+            <span class="ticket-form-label">ACCOUNT MANAGEMENT</span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Manage your personal information and account details.
+            </p>
+        </div>
+
+    </header>
+
+
+    <!-- SUCCESS AND ERROR MESSAGES -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- PROFILE OVERVIEW -->
+
+    <section class="profile-overview-card">
+
+        <div class="profile-avatar">
+
+            {% if request.user.userprofile.profile_photo %}
+
+                <img
+                    src="{{ request.user.userprofile.profile_photo.url }}"
+                    alt="Profile Photo"
+                    class="profile-photo-image"
+                >
+
+            {% else %}
+
+                {{ request.user.username|first|upper }}
+
+            {% endif %}
+
+        </div>
+
+        <div class="profile-overview-information">
+
+            <h2>
+                {{ request.user.first_name }}
+                {{ request.user.last_name }}
+            </h2>
+
+            <p>@{{ request.user.username }}</p>
+
+            <span class="profile-role-badge">
+                {{ request.user.userprofile.get_role_display }}
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE FORM -->
+
+    <section class="profile-form-card">
+
+        <div class="profile-section-heading">
+
+            <h2>Personal Information</h2>
+
+            <p>
+                Keep your account information accurate and up to date.
+            </p>
+
+        </div>
+
+
+        <!-- IMPORTANT: FORM STARTS HERE -->
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="profile-form-section">
+
+                <h3>Account Information</h3>
+
+                <p>
+                    Your username identifies your account and cannot
+                    be changed here.
+                </p>
+
+
+                <div class="profile-username-field">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        value="{{ request.user.username }}"
+                        readonly
+                    >
+
+                </div>
+
+
+                {{ user_form.non_field_errors }}
+
+                {{ user_form.as_p }}
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- CONTACT AND PROFILE PHOTO INFORMATION -->
+
+            <div class="profile-form-section">
+
+                <h3>Profile and Contact Information</h3>
+
+                <p>
+                    Upload a profile photograph and update your
+                    contact details.
+                </p>
+
+
+                {{ profile_form.non_field_errors }}
+
+                {{ profile_form.as_p }}
+
+            </div>
+
+
+            <!-- SAVE BUTTON -->
+
+            <div class="profile-form-actions">
+
+                <button
+                    type="submit"
+                    class="profile-save-button"
+                >
+                    Save Profile Changes
+                </button>
+
+            </div>
+
+
+        </form>
+
+        <!-- FORM ENDS HERE -->
+
+
+    </section>
+
+
+    <!-- BACK NAVIGATION -->
+
+    <footer class="profile-page-footer">
+
+        {% if request.user.userprofile.role == 'technician' %}
+
+            <a href="{% url 'technician_dashboard' %}">
+                ← Back to Technician Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'dashboard' %}">
+                ← Back to Employee Dashboard
+            </a>
+
+        {% endif %}
+
+    </footer>
+
+
+</main>
+
+</body>
+</html>

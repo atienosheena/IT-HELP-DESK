@@ -1,0 +1,273 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Support Tickets | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="main-content available-tickets-page">
+
+    <header class="tickets-page-header">
+
+        <div>
+            <span class="ticket-form-label">TECHNICIAN WORKSPACE</span>
+
+            <h1>Available Support Tickets</h1>
+
+            <p>
+                Review incoming support requests and accept tickets
+                that match your technical expertise.
+            </p>
+        </div>
+
+        <a href="{% url 'technician_dashboard' %}"
+           class="ticket-action-button">
+            ← Technician Dashboard
+        </a>
+
+    </header>
+
+    <section class="available-ticket-intro">
+        <div>
+            <h3>Available Support Requests</h3>
+            <p>
+                These tickets are awaiting assignment.
+                Review the problem details before accepting a task.
+            </p>
+        </div>
+    </section>
+
+ 
+<section class="recent-tickets available-ticket-section">
+
+    {% if tickets %}
+
+        <div class="available-ticket-table-wrapper">
+
+            <table class="available-ticket-table">
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Ticket Information</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Date Submitted</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in tickets %}
+
+                    <tr>
+
+                        <td class="ticket-reference">
+                            #{{ ticket.id }}
+                        </td>
+
+                        <td>
+                            <strong>{{ ticket.title }}</strong>
+                        </td>
+
+                        <td>
+                            {{ ticket.get_category_display }}
+                        </td>
+
+                        <td>
+                            <span class="priority-badge priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ ticket.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            <div class="available-ticket-actions">
+
+                                <a href="{% url 'ticket_detail' ticket.id %}"
+                                   class="view-ticket-link">
+                                    View Details
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'claim_ticket' ticket.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="accept-ticket-button">
+                                        Accept Ticket
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="available-empty-state">
+
+            <div class="available-empty-icon">✓</div>
+
+            <h3>No Available Tickets</h3>
+
+            <p>
+                There are currently no unassigned support requests.
+                New tickets will appear here when employees submit them.
+            </p>
+
+            <a href="{% url 'technician_dashboard' %}"
+               class="ticket-action-button">
+                Return to Technician Dashboard
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+    <div class="available-ticket-table-wrapper">
+
+        <!-- Keep your existing table here -->
+
+    </div>
+
+</section>
+
+        <table class="available-ticket-table">
+
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Ticket Information</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Date Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td class="ticket-reference">
+                        #{{ ticket.id }}
+                    </td>
+
+                    <td>
+                        <strong>{{ ticket.title }}</strong>
+                    </td>
+
+                    <td>
+                        {{ ticket.get_category_display }}
+                    </td>
+
+                    <td>
+                        <span class="priority-badge priority-{{ ticket.priority }}">
+                            {{ ticket.get_priority_display }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ ticket.created_at|date:"d M Y" }}
+                    </td>
+
+                    <td>
+
+                        <div class="available-ticket-actions">
+
+                            <a href="{% url 'ticket_detail' ticket.id %}"
+                               class="view-ticket-link">
+                                View Details
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'claim_ticket' ticket.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="accept-ticket-button">
+                                    Accept Ticket
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+
+                        <div class="empty-tickets">
+
+                            <h3>No Available Tickets</h3>
+
+                            <p>
+                                There are currently no unassigned support
+                                requests. New tickets will appear here
+                                when employees submit them.
+                            </p>
+
+                            <a href="{% url 'technician_dashboard' %}"
+                               class="ticket-action-button">
+                                Return to Dashboard
+                            </a>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <footer class="tickets-page-footer">
+        <a href="{% url 'technician_dashboard' %}">
+            ← Back to Technician Dashboard
+        </a>
+    </footer>
+
+</main>
+
+</body>
+</html>

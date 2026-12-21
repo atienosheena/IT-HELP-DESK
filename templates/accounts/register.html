@@ -1,0 +1,156 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="login-page">
+
+    <main class="login-layout register-layout">
+
+        <!-- BRANDING PANEL -->
+
+        <section class="login-brand-panel">
+
+            <div class="login-brand">
+
+                <div class="login-brand-icon">IT</div>
+
+                <span>IT Help Desk</span>
+
+            </div>
+
+            <div class="login-brand-content">
+
+                <span class="login-overline">
+                    JOIN OUR SUPPORT PLATFORM
+                </span>
+
+                <h1>
+                    Get the support
+                    <br>
+                    you need.
+                </h1>
+
+                <p>
+                    Create your account to access professional IT support
+                    services, submit technical requests and track
+                    your issues from one convenient workspace.
+                </p>
+
+            </div>
+
+            <div class="login-brand-footer">
+                Simple support. Smarter solutions. Better productivity.
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION FORM PANEL -->
+
+        <section class="login-form-panel register-form-panel">
+
+            <div class="login-form-wrapper register-form-wrapper">
+
+                <div class="login-mobile-brand">
+
+                    <div class="login-brand-icon">IT</div>
+
+                    <strong>IT Help Desk</strong>
+
+                </div>
+
+
+                <!-- FORM HEADING -->
+
+                <div class="login-heading">
+
+                    <span class="login-overline">
+                        GET STARTED
+                    </span>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>
+                        Complete the form below to join the IT Help Desk.
+                    </p>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form method="POST" class="login-form register-form">
+
+                    {% csrf_token %}
+
+                    {{ form.non_field_errors }}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="login-submit-button">
+                        Create My Account
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="login-register">
+
+                    <p>
+                        Already have an account?
+
+                        <a href="{% url 'login' %}">
+                            Sign in here
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="login-security-note">
+
+                    <span>IT HELP DESK</span>
+
+                    <p>
+                        Your gateway to reliable IT support services.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

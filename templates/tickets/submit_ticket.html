@@ -1,0 +1,73 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit IT Support Ticket | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<main class="auth-container ticket-form-container">
+
+    <div class="ticket-form-heading">
+        <span class="ticket-form-label">IT SUPPORT SERVICES</span>
+
+        <h2>Submit a Support Ticket</h2>
+
+        <p>
+            Tell us what technical problem you're experiencing.
+            Our IT support team will review your request.
+        </p>
+    </div>
+
+    <div class="ticket-form-info">
+        <strong>Before submitting</strong>
+        <p>
+            Provide as much detail as possible so the technician
+            can understand and resolve your issue efficiently.
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {{ form.as_p }}
+
+        <div class="ticket-form-actions">
+            <button type="submit">
+                Submit Support Ticket
+            </button>
+        </div>
+    </form>
+
+    <div class="ticket-form-footer">
+
+        {% if request.user.userprofile.role == 'technician' %}
+
+            <a href="{% url 'technician_dashboard' %}">
+                ← Back to Technician Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'dashboard' %}">
+                ← Back to Employee Dashboard
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

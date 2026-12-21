@@ -1,0 +1,317 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technician Dashboard | IT Help Desk</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">IT</div>
+            <h2>IT Help Desk</h2>
+        </div>
+
+        <p class="sidebar-section-label">WORKSPACE</p>
+
+       <div class="sidebar-profile">
+
+    <div class="sidebar-profile-photo">
+
+        {% if request.user.userprofile.profile_photo %}
+
+            <img
+                src="{{ request.user.userprofile.profile_photo.url }}"
+                alt="Profile Photo"
+            >
+
+        {% else %}
+
+            {{ request.user.username|first|upper }}
+
+        {% endif %}
+
+    </div>
+
+    <div class="sidebar-profile-info">
+        <strong>{{ request.user.username }}</strong>
+        <small>IT Technician</small>
+    </div>
+
+</div>
+
+        <nav>
+            <a href="{% url 'technician_dashboard' %}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+           <a href="{% url 'notification_list' %}">
+               <span>♧</span>
+                Notifications
+
+                {% if unread_notifications_count > 0 %}
+                 <span class="notification-count-badge">
+            {{ unread_notifications_count }}
+             </span>
+             {% endif %}
+         </a>
+
+            <a href="{% url 'available_tickets' %}">
+                <span>＋</span> Available Tickets
+            </a>
+
+            <a href="{% url 'assigned_tickets' %}">
+                <span>▤</span> My Assigned Tasks
+            </a>
+
+            <a href="{% url 'profile' %}">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="{% url 'logout' %}" class="logout-link">
+                <span>↪</span> Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>IT Help Desk</p>
+            <small>Technician Workspace</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content technician-dashboard">
+
+        <!-- WELCOME HEADER -->
+
+        <header class="technician-welcome">
+
+            <div>
+                <span class="dashboard-overline">
+                    TECHNICIAN WORKSPACE
+                </span>
+
+                <h1>
+                    Welcome back, {{ request.user.username }}!
+                </h1>
+
+                <p>
+                    Here's an overview of your IT support activities.
+                    Keep track of your assigned tasks and resolve issues efficiently.
+                </p>
+            </div>
+
+            <a href="{% url 'available_tickets' %}"
+               class="ticket-action-button">
+                View Available Tickets →
+            </a>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="technician-stats-grid">
+
+            <div class="technician-stat-card">
+                <div class="stat-icon stat-blue">▤</div>
+
+                <div>
+                    <span>Total Assigned Tickets</span>
+                    <h2>{{ total_tickets }}</h2>
+                    <small>Your assigned workload</small>
+                </div>
+            </div>
+
+            <div class="technician-stat-card">
+                <div class="stat-icon stat-orange">◷</div>
+
+                <div>
+                    <span>Open Tickets</span>
+                    <h2>{{ open_tickets }}</h2>
+                    <small>Awaiting attention</small>
+                </div>
+            </div>
+
+            <div class="technician-stat-card">
+                <div class="stat-icon stat-purple">⚙</div>
+
+                <div>
+                    <span>In Progress</span>
+                    <h2>{{ in_progress }}</h2>
+                    <small>Currently being handled</small>
+                </div>
+            </div>
+
+            <div class="technician-stat-card">
+                <div class="stat-icon stat-green">✓</div>
+
+                <div>
+                    <span>Resolved Tickets</span>
+                    <h2>{{ resolved_tickets }}</h2>
+                    <small>Successfully completed</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="technician-quick-actions">
+
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Access your most frequently used tools.</p>
+            </div>
+
+            <div class="quick-action-links">
+
+                <a href="{% url 'available_tickets' %}">
+                    <span>＋</span>
+                    Browse Available Tickets
+                </a>
+
+                <a href="{% url 'assigned_tickets' %}">
+                    <span>▤</span>
+                    Manage Assigned Tasks
+                </a>
+
+                <a href="{% url 'notification_list' %}">
+                    <span>♧</span>
+                    View Notifications
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT TICKETS -->
+
+        <section class="recent-tickets technician-recent-tickets">
+
+            <div class="technician-section-heading">
+
+                <div>
+                    <h2>Recently Assigned Tickets</h2>
+                    <p>Review the latest support requests assigned to you.</p>
+                </div>
+
+                <a href="{% url 'assigned_tickets' %}">
+                    View All Tasks →
+                </a>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Ticket</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in recent_tickets %}
+
+                    <tr>
+
+                        <td class="ticket-reference">
+                            #{{ ticket.id }}
+                        </td>
+
+                        <td>
+                            <strong>{{ ticket.title }}</strong>
+                        </td>
+
+                        <td>{{ ticket.get_category_display }}</td>
+
+                        <td>
+                            <span class="priority-badge priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ ticket.status }}">
+                                {{ ticket.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ ticket.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <a href="{% url 'ticket_detail' ticket.id %}"
+                               class="view-ticket-link">
+                                View Details →
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+
+                            <div class="empty-tickets">
+
+                                <h3>No Assigned Tickets Yet</h3>
+
+                                <p>
+                                    You haven't accepted any support tickets.
+                                    Visit Available Tickets to review incoming requests.
+                                </p>
+
+                                <a href="{% url 'available_tickets' %}"
+                                   class="ticket-action-button">
+                                    Explore Available Tickets
+                                </a>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <footer class="technician-dashboard-footer">
+            IT Help Desk · Technician Workspace
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
